@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Apply for Loan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="navbar">
+    <div><strong>AI Loan Approval System</strong></div>
+    <div>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Loan Application</h1>
+    <form method="POST">
+      <label>Gender</label>
+      <select name="gender">
+        <option>Male</option><option>Female</option>
+      </select>
+
+      <label>Married</label>
+      <select name="married">
+        <option>Yes</option><option>No</option>
+      </select>
+
+      <label>Dependents</label>
+      <select name="dependents">
+        <option>0</option><option>1</option><option>2</option><option>3+</option>
+      </select>
+
+      <label>Education</label>
+      <select name="education">
+        <option>Graduate</option><option>Not Graduate</option>
+      </select>
+
+      <label>Self Employed</label>
+      <select name="self_employed">
+        <option>No</option><option>Yes</option>
+      </select>
+
+      <label>Applicant Monthly Income (₹)</label>
+      <input type="number" name="applicant_income" required min="0">
+
+      <label>Coapplicant Monthly Income (₹)</label>
+      <input type="number" name="coapplicant_income" required min="0" value="0">
+
+      <label>Loan Amount (in thousands ₹)</label>
+      <input type="number" name="loan_amount" required min="1">
+
+      <label>Loan Term (in days)</label>
+      <select name="loan_term">
+        <option value="360">360</option><option value="180">180</option>
+        <option value="240">240</option><option value="120">120</option>
+        <option value="300">300</option>
+      </select>
+
+      <label>Credit History</label>
+      <select name="credit_history">
+        <option value="1">Good (1)</option><option value="0">Poor (0)</option>
+      </select>
+
+      <label>Property Area</label>
+      <select name="property_area">
+        <option>Urban</option><option>Semiurban</option><option>Rural</option>
+      </select>
+
+      <button type="submit">Get AI Prediction</button>
+    </form>
+  </div>
+</body>
+</html>

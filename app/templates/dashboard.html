@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard - Loan Approval System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="navbar">
+    <div><strong>AI Loan Approval System</strong></div>
+    <div>
+      <span>Hi, {{ username }}</span>
+      <a href="{{ url_for('apply') }}">New Application</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <div class="container-wide">
+    <h2>Your Loan History</h2>
+    {% if history|length == 0 %}
+      <p>No applications yet. <a href="{{ url_for('apply') }}">Apply for a loan</a> to get an AI-powered prediction.</p>
+    {% else %}
+    <table>
+      <tr>
+        <th>Date</th><th>Loan Amount</th><th>Income</th><th>Prediction</th><th>Approval Probability</th>
+      </tr>
+      {% for h in history %}
+      <tr>
+        <td>{{ h['created_at'] }}</td>
+        <td>{{ h['loan_amount'] }}</td>
+        <td>{{ h['applicant_income'] }}</td>
+        <td>
+          {% if h['prediction'] == 'Approved' %}
+            <span class="badge badge-approved">Approved</span>
+          {% else %}
+            <span class="badge badge-rejected">Rejected</span>
+          {% endif %}
+        </td>
+        <td>{{ h['risk_score'] }}%</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+  </div>
+</body>
+</html>

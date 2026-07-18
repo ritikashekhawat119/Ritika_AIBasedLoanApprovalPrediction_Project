@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="navbar">
+    <div><strong>AI Loan Approval System</strong></div>
+    <div><a href="{{ url_for('dashboard') }}">Dashboard</a></div>
+  </div>
+
+  <div class="container result-card">
+    <p>AI Prediction Result</p>
+    {% if result.prediction == 'Approved' %}
+      <div class="status status-approved">✅ Loan Approved</div>
+    {% else %}
+      <div class="status status-rejected">❌ Loan Rejected</div>
+    {% endif %}
+    <div class="probability">Approval Probability: <strong>{{ result.approval_probability }}%</strong></div>
+    <div class="risk-tag" style="background:#e0e7ff;color:#3730a3;">Risk Level: {{ result.risk_level }}</div>
+    <br><br>
+    <a href="{{ url_for('apply') }}">Apply Again</a> &nbsp;|&nbsp;
+    <a href="{{ url_for('dashboard') }}">View History</a>
+  </div>
+</body>
+</html>

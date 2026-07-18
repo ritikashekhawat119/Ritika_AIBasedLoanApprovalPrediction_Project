@@ -1,0 +1,42 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background: #f4f6f9; color: #1f2937; min-height: 100vh; }
+
+.navbar {
+  background: #1e3a8a; color: white; padding: 16px 32px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.navbar a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; }
+.navbar a:hover { text-decoration: underline; }
+
+.container { max-width: 480px; margin: 60px auto; background: white; padding: 32px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+.container-wide { max-width: 900px; margin: 40px auto; background: white; padding: 32px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+
+h1, h2 { color: #1e3a8a; margin-bottom: 20px; }
+
+form label { display: block; margin-top: 14px; font-weight: 600; font-size: 14px; color: #374151; }
+form input, form select {
+  width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;
+}
+form button {
+  margin-top: 22px; width: 100%; padding: 12px; background: #1e3a8a; color: white;
+  border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+form button:hover { background: #1e40af; }
+
+.error { color: #dc2626; margin-top: 12px; font-size: 14px; }
+.link-row { margin-top: 16px; text-align: center; font-size: 14px; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+th { background: #f1f5f9; color: #374151; }
+
+.badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.badge-approved { background: #dcfce7; color: #166534; }
+.badge-rejected { background: #fee2e2; color: #991b1b; }
+
+.result-card { text-align: center; padding: 40px; }
+.result-card .status { font-size: 32px; font-weight: 800; margin: 16px 0; }
+.status-approved { color: #16a34a; }
+.status-rejected { color: #dc2626; }
+.probability { font-size: 18px; color: #4b5563; }
+.risk-tag { display: inline-block; margin-top: 12px; padding: 6px 16px; border-radius: 20px; font-weight: 600; }
